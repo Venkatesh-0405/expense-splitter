@@ -1,0 +1,17 @@
+digraph ER {
+  rankdir=LR; graph [fontname="Helvetica", nodesep=0.5, ranksep=0.9, pad=0.3]; 
+  node [shape=plain, fontname="Helvetica", fontsize=10, fontcolor="black"];
+  edge [fontname="Helvetica", fontsize=9, color="black", fontcolor="black", arrowhead=none];
+  users [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#e6e6e6" ALIGN="CENTER"><B>USERS</B></TD></TR><TR><TD ALIGN="LEFT"><U>user_id</U> (PK)</TD></TR><TR><TD ALIGN="LEFT">full_name</TD></TR><TR><TD ALIGN="LEFT">email (UK)</TD></TR><TR><TD ALIGN="LEFT">phone</TD></TR><TR><TD ALIGN="LEFT">created_at</TD></TR></TABLE>>];
+  groups [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#e6e6e6" ALIGN="CENTER"><B>EXPENSE_GROUPS</B></TD></TR><TR><TD ALIGN="LEFT"><U>group_id</U> (PK)</TD></TR><TR><TD ALIGN="LEFT">group_name</TD></TR><TR><TD ALIGN="LEFT">description</TD></TR><TR><TD ALIGN="LEFT">created_by (FK)</TD></TR><TR><TD ALIGN="LEFT">created_at</TD></TR></TABLE>>];
+  gm [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#e6e6e6" ALIGN="CENTER"><B>GROUP_MEMBERS</B></TD></TR><TR><TD ALIGN="LEFT"><U>group_id</U> (PK, FK)</TD></TR><TR><TD ALIGN="LEFT"><U>user_id</U> (PK, FK)</TD></TR><TR><TD ALIGN="LEFT">role</TD></TR><TR><TD ALIGN="LEFT">joined_on</TD></TR></TABLE>>];
+  cat [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#e6e6e6" ALIGN="CENTER"><B>CATEGORIES</B></TD></TR><TR><TD ALIGN="LEFT"><U>category_id</U> (PK)</TD></TR><TR><TD ALIGN="LEFT">category_name (UK)</TD></TR></TABLE>>];
+  exp [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#e6e6e6" ALIGN="CENTER"><B>EXPENSES</B></TD></TR><TR><TD ALIGN="LEFT"><U>expense_id</U> (PK)</TD></TR><TR><TD ALIGN="LEFT">group_id, paid_by (FK to GROUP_MEMBERS)</TD></TR><TR><TD ALIGN="LEFT">category_id (FK)</TD></TR><TR><TD ALIGN="LEFT">description</TD></TR><TR><TD ALIGN="LEFT">amount</TD></TR><TR><TD ALIGN="LEFT">expense_date</TD></TR><TR><TD ALIGN="LEFT">split_type</TD></TR></TABLE>>];
+  spl [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#e6e6e6" ALIGN="CENTER"><B>EXPENSE_SPLITS</B></TD></TR><TR><TD ALIGN="LEFT"><U>split_id</U> (PK)</TD></TR><TR><TD ALIGN="LEFT">expense_id (FK)</TD></TR><TR><TD ALIGN="LEFT">user_id (FK)</TD></TR><TR><TD ALIGN="LEFT">share_amount</TD></TR><TR><TD ALIGN="LEFT">share_percent</TD></TR></TABLE>>];
+  set [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#e6e6e6" ALIGN="CENTER"><B>SETTLEMENTS</B></TD></TR><TR><TD ALIGN="LEFT"><U>settlement_id</U> (PK)</TD></TR><TR><TD ALIGN="LEFT">group_id, payer_id (FK)</TD></TR><TR><TD ALIGN="LEFT">group_id, receiver_id (FK)</TD></TR><TR><TD ALIGN="LEFT">amount</TD></TR><TR><TD ALIGN="LEFT">settled_on</TD></TR><TR><TD ALIGN="LEFT">payment_mode, note</TD></TR></TABLE>>];
+  users -> gm [label="1 : N  joins"]; groups -> gm [label="1 : N  has"];
+  users -> groups [label="1 : N  creates", constraint=false];
+  gm -> exp [label="1 : N  pays"]; cat -> exp [label="1 : N  classifies"];
+  exp -> spl [label="1 : N  split into"]; users -> spl [label="1 : N  owes", constraint=false];
+  gm -> set [label="1 : N  sends / receives"];
+}

@@ -1,0 +1,39 @@
+erDiagram
+    USERS ||--o{ GROUP_MEMBERS : joins
+    EXPENSE_GROUPS ||--o{ GROUP_MEMBERS : has
+    USERS ||--o{ EXPENSE_GROUPS : creates
+    GROUP_MEMBERS ||--o{ EXPENSES : pays
+    CATEGORIES ||--o{ EXPENSES : classifies
+    EXPENSES ||--|{ EXPENSE_SPLITS : "is split into"
+    USERS ||--o{ EXPENSE_SPLITS : owes
+    GROUP_MEMBERS ||--o{ SETTLEMENTS : "sends or receives"
+    USERS { number user_id PK
+            string full_name
+            string email UK
+            string phone }
+    EXPENSE_GROUPS { number group_id PK
+            string group_name
+            number created_by FK }
+    GROUP_MEMBERS { number group_id PK,FK
+            number user_id PK,FK
+            string role }
+    CATEGORIES { number category_id PK
+            string category_name UK }
+    EXPENSES { number expense_id PK
+            number group_id FK
+            number paid_by FK
+            number category_id FK
+            number amount
+            date expense_date
+            string split_type }
+    EXPENSE_SPLITS { number split_id PK
+            number expense_id FK
+            number user_id FK
+            number share_amount
+            number share_percent }
+    SETTLEMENTS { number settlement_id PK
+            number group_id FK
+            number payer_id FK
+            number receiver_id FK
+            number amount
+            date settled_on }
